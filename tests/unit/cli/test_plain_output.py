@@ -154,6 +154,9 @@ def test_log_final_summary(caplog, use_ansi):
 
     logged = "\n".join(r.message for r in caplog.records)
     assert (_ESC in logged) == use_ansi
+    # The help line must match the gpus/worker formula the tables use, cp included.
+    assert "gpus/worker = tp * pp * dp * cp = etp * ep * pp for MoE models" in logged
+    assert "tp * pp * cp for dense models" in logged
 
     text = _plot_worker_setup_table(
         "agg",

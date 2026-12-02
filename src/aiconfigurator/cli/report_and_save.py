@@ -700,8 +700,9 @@ def log_final_summary(
         "for Agg, gpus/replica = gpus/worker"
     )
     summary_box.append(
-        "               gpus/worker = tp * pp * dp = etp * ep * pp for MoE models; "
-        f"tp * pp for dense models (underlined {_cli_underline('numbers')} are the actual values in math)"
+        "               gpus/worker = tp * pp * dp * cp = etp * ep * pp for MoE models; "
+        "tp * pp * cp for dense models; cp is shown only when > 1 "
+        f"(underlined {_cli_underline('numbers')} are the actual values in math)"
     )
 
     # Check if power data is available before plotting tables
